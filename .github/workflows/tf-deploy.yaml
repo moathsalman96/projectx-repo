@@ -24,7 +24,7 @@ env:
   AWS_REGION: us-east-1
   TF_VERSION: 1.6.6
   TF_ROOT: ./roots/devops-project-main  # <- your simple root folder
-  STATE_BUCKET: 665832051028-terraform-state-dev
+  STATE_BUCKET: ${{ secrets.AWS_ACCOUNT_ID }}-terraform-state-dev
 
 jobs:
   terraform:
@@ -72,7 +72,7 @@ jobs:
             -backend-config="key=${{ steps.vars.outputs.env }}/terraform.tfstate" \
             -backend-config="region=${{ env.AWS_REGION }}" \
             -backend-config="encrypt=true" \
-            -backend-config="dynamodb_table=665832051028-terraform-lock-dev"
+            -backend-config="dynamodb_table=${{ secrets.AWS_ACCOUNT_ID }}-terraform-lock-dev"
 
 
       - name: Terraform Format (recursive)

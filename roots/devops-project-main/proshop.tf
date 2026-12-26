@@ -32,7 +32,7 @@ resource "aws_iam_policy" "proshop_secrets" {
         "secretsmanager:GetSecretValue", # read the secret value
         "secretsmanager:DescribeSecret"  # read secret metadata
       ]
-      Resource = "arn:aws:secretsmanager:us-east-1:665832051028:secret:proshop*" # your account + region + proshop secret name prefix
+      Resource = "arn:aws:secretsmanager:us-east-1:123456789012:secret:proshop*" # your account + region + proshop secret name prefix
     }]
   })
 }
